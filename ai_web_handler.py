@@ -22,7 +22,7 @@ async def set_up_browser(user_data_dir: str):
             print("您的登录状态将被保存，下次运行时无需再次登录。")
             print("-" * 50)
 
-        browser = await playwright.firefox.launch_persistent_context(user_data_dir, headless=False)  # 启动Firefox浏览器
+        browser = await playwright.firefox.launch_persistent_context(user_data_dir, headless=eval(os.getenv('headless_browser')))  # 启动Firefox浏览器
 
         if not browser.pages:
             await browser.new_page()
